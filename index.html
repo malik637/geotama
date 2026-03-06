@@ -1,0 +1,466 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geotama Computer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+}
+
+body{
+background:#FFD600;
+overflow-x:hidden;
+}
+
+/* LOADING SCREEN */
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#FFD600;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+.loader-circle{
+width:80px;
+height:80px;
+border:8px solid black;
+border-top:8px solid transparent;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(12px);
+z-index:999;
+}
+
+nav a{
+text-decoration:none;
+margin-left:20px;
+color:black;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero-bg{
+position:absolute;
+width:100%;
+height:120%;
+background:url("https://uploads.onecompiler.io/43gug6ywg/44fgy9yws/Screenshot%202026-03-06%20092718.png");
+background-size:cover;
+background-position:center;
+animation:zoomHero 6s forwards;
+}
+
+@keyframes zoomHero{
+from{transform:scale(1)}
+to{transform:scale(1.4)}
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(255,214,0,0.45);
+}
+
+.hero-content{
+position:relative;
+z-index:5;
+}
+
+.hero h1{
+font-size:70px;
+opacity:0;
+transform:translateY(120px);
+animation:titleRise 2s forwards;
+}
+
+@keyframes titleRise{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* SERVICES */
+
+section{
+padding:100px 10%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:60px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.service{
+background:white;
+padding:25px;
+border-radius:15px;
+transition:0.4s;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.service:hover{
+transform:translateY(-10px);
+}
+
+/* 3D LAPTOP */
+
+.laptop-section{
+text-align:center;
+margin-top:80px;
+}
+
+.laptop-container{
+perspective:1000px;
+display:flex;
+justify-content:center;
+margin-top:40px;
+}
+
+.laptop{
+width:200px;
+height:120px;
+background:#111;
+border-radius:10px;
+transform-style:preserve-3d;
+animation:rotateLaptop 6s linear infinite;
+}
+
+@keyframes rotateLaptop{
+from{transform:rotateY(0)}
+to{transform:rotateY(360deg)}
+}
+
+/* PRODUCT SLIDER */
+
+.slider{
+width:80%;
+margin:auto;
+overflow:hidden;
+}
+
+.slides{
+display:flex;
+transition:0.5s;
+}
+
+.slide{
+min-width:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.slide img{
+width:260px;
+margin-bottom:15px;
+}
+
+/* MAP */
+
+.map{
+margin-top:40px;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* CHATBOT */
+
+#chatbot{
+position:fixed;
+bottom:20px;
+right:20px;
+width:300px;
+height:400px;
+background:white;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+display:flex;
+flex-direction:column;
+}
+
+.chat-header{
+background:black;
+color:#FFD600;
+padding:10px;
+}
+
+.chat-body{
+flex:1;
+padding:10px;
+overflow-y:auto;
+font-size:14px;
+}
+
+.chat-input{
+display:flex;
+}
+
+.chat-input input{
+flex:1;
+border:none;
+padding:10px;
+}
+
+.chat-input button{
+background:black;
+color:#FFD600;
+border:none;
+padding:10px;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:80px;
+background:black;
+color:#FFD600;
+text-align:center;
+padding:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<div class="loader-circle"></div>
+<p>Loading Geotama Computer...</p>
+</div>
+
+<nav>
+<h2>Geotama Computer</h2>
+<div>
+<a href="#services">Services</a>
+<a href="#products">Products</a>
+<a href="#location">Location</a>
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-bg"></div>
+<div class="overlay"></div>
+
+<div class="hero-content">
+<h1>GEOTAMA COMPUTER</h1>
+<p>Hardware • Software • Accessories • Service</p>
+</div>
+
+</section>
+
+<section id="services">
+
+<h2 class="title">Layanan Kami</h2>
+
+<div class="services">
+
+<div class="service">
+<h3>Service Laptop</h3>
+<p>Perbaikan hardware dan software laptop.</p>
+</div>
+
+<div class="service">
+<h3>Service PC</h3>
+<p>Perbaikan komputer desktop dan upgrade.</p>
+</div>
+
+<div class="service">
+<h3>Jual Laptop</h3>
+<p>ASUS, Lenovo, Acer dan brand lainnya.</p>
+</div>
+
+<div class="service">
+<h3>Aksesoris</h3>
+<p>Mouse, keyboard, printer, monitor.</p>
+</div>
+
+<div class="service">
+<h3>CCTV</h3>
+<p>Pemasangan dan maintenance CCTV.</p>
+</div>
+
+<div class="service">
+<h3>Networking</h3>
+<p>Instalasi jaringan internet dan router.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="laptop-section">
+
+<h2 class="title">3D Laptop</h2>
+
+<div class="laptop-container">
+<div class="laptop"></div>
+</div>
+
+</section>
+
+<section id="products">
+
+<h2 class="title">Produk Laptop</h2>
+
+<div class="slider">
+
+<div class="slides" id="slides">
+
+<div class="slide">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfepg5y4M-Bd5Jx8xFvJH8wW-5dITxpve3cA&s">
+<p>ASUS Laptop</p>
+</div>
+
+<div class="slide">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTp5Nb72GObIzF_6_exOxTi1pJWaqnDJfmhLQ&s">
+<p>Lenovo Laptop</p>
+</div>
+
+<div class="slide">
+<img src="https://down-id.img.susercontent.com/file/id-11134207-7r98t-ltqixyl008vq31">
+<p>Acer Laptop</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="location">
+
+<h2 class="title">Lokasi Toko</h2>
+
+<div class="map">
+
+<iframe
+src="https://www.google.com/maps?q=-6.7378994,108.5621451&z=18&output=embed"
+width="100%"
+height="400"
+style="border:0;">
+</iframe>
+
+</div>
+
+</section>
+
+<div id="chatbot">
+
+<div class="chat-header">
+Customer Service
+</div>
+
+<div class="chat-body" id="chatBody"></div>
+
+<div class="chat-input">
+<input id="chatInput" placeholder="Tanya sesuatu...">
+<button onclick="sendMsg()">Kirim</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 Geotama Computer
+</footer>
+
+<script>
+
+window.onload=()=>{
+setTimeout(()=>{
+document.getElementById("loader").style.display="none"
+},1500)
+}
+
+let index=0
+
+setInterval(()=>{
+
+index++
+if(index>2)index=0
+
+document.getElementById("slides").style.transform="translateX(-"+index*100+"%)"
+
+},3000)
+
+function sendMsg(){
+
+let input=document.getElementById("chatInput")
+let body=document.getElementById("chatBody")
+let msg=input.value
+
+body.innerHTML+="<div>User: "+msg+"</div>"
+
+let reply=""
+
+if(msg.includes("harga")) reply="Silakan datang ke toko untuk cek harga terbaru."
+else if(msg.includes("service")) reply="Kami menyediakan service laptop dan PC."
+else if(msg.includes("alamat")) reply="Kami berada di Ruko Elang Raya Cirebon."
+else reply="Halo! Ada yang bisa kami bantu?"
+
+setTimeout(()=>{
+body.innerHTML+="<div>Bot: "+reply+"</div>"
+},500)
+
+input.value=""
+
+}
+
+</script>
+
+</body>
+</html>
+```
